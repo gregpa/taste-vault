@@ -95,10 +95,32 @@ The app copies the image into `images/` and rewrites `data/gallery.json`, then t
 ### From the terminal — `ingest.js`
 
 ```bash
-node ingest.js "C:\path\to\screenshot.png" [more paths...]
+node ingest.js "C:\path\to\screenshot.png" [more paths...]   # one or more files
+node ingest.js "C:\path\to\folder"                            # every NEW image in a folder
+node ingest.js "C:\path\to\folder" --dry-run                  # list what would ingest; no claude, no writes
 ```
 
-Each image is copied into `images/`, run through `claude -p` vision extraction, and merged into `data/gallery.json` — assigned to an existing collection, or seeding a **new** collection when it genuinely fits none. Refresh the page after.
+Each image is copied into `images/` (real extension preserved), run through `claude -p` vision extraction, and merged into `data/gallery.json` — assigned to an existing collection, or seeding a **new** collection when it genuinely fits none. Refresh the page after.
+
+Ingestion is **idempotent**: every entry records its `source` filename, so re-running over a folder skips anything already ingested (no duplicate entries, no wasted vision calls). `gallery.json` is written atomically (temp file + rename) after each image.
+
+### Auto-curate a folder (watcher)
+
+Point a watcher at a folder and it curates itself — drop screenshots in, entries appear:
+
+```bash
+node watch.js "C:\path\to\folder"
+```
+
+`watch.js` does a catch-up scan on start, then watches for new images (`.png/.jpg/.jpeg/.webp/.gif`; videos and other files are ignored) and runs the idempotent ingest a few seconds after each one lands. Activity is logged to `<folder>\.watch.log`.
+
+**Run it hidden at logon (Windows).** `watch-hidden.vbs` launches the watcher with no console window; edit the two paths at the top of that file, then drop a copy (or a shortcut to it) into your Startup folder:
+
+```
+%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\
+```
+
+To stop auto-curation, delete that Startup entry and end the running `node.exe` (the one whose command line contains `watch.js`). Unattended runs auto-create **new** collections without review — re-cluster later by editing an entry's `collection` in `gallery.json`.
 
 ## Making it yours
 

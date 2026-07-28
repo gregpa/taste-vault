@@ -249,6 +249,8 @@
   .ing-step{margin-bottom:18px}
   .ing-step>label{display:block;font-family:Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:7px}
   .ing-step>label .num{color:var(--ember);margin-right:6px}
+  .ing-hint{font-size:12px;color:var(--muted);margin:0 0 9px;line-height:1.5}
+  .ing-hint .mono{color:var(--ink)}
   .ing-status{font-family:Consolas,monospace;font-size:12px;color:var(--muted)}
   .ing-status.ok{color:#2E7D32}
   .ing-status.warn{color:#8C3B22}
@@ -329,6 +331,7 @@
   <div class="ing-body">
     <div class="ing-step">
       <label><span class="num">1</span> Connect your vault folder</label>
+      <div class="ing-hint">Pick the <b>taste-vault</b> root — the folder that contains <span class="mono">data/</span> and <span class="mono">images/</span>, not your screenshots folder.</div>
       <button class="btn ghost" id="ingConnect">CONNECT VAULT</button>
       <span class="ing-status" id="ingConnStatus">not connected</span>
     </div>
