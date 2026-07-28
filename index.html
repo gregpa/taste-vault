@@ -209,6 +209,66 @@
   .spx-magazine-print .mh{text-align:center;border-bottom:2px double #141412;padding-bottom:5px;font-size:15px;letter-spacing:.06em;font-weight:700;text-transform:uppercase}
   .spx-magazine-print .cols{column-count:2;column-gap:14px;column-rule:1px solid #DDDCD2;font-size:9.5px;line-height:1.45;text-align:justify;margin-top:8px}
   .spx-magazine-print .cols p::first-letter{font-size:20px;float:left;line-height:.9;padding-right:3px;font-weight:700}
+
+  /* ---------- ingest button in tab bar ---------- */
+  .tab.ingest{margin-left:auto;background:var(--ember);color:var(--paper);border-color:var(--ember)}
+  .tab.ingest:hover{background:var(--ink);border-color:var(--ink)}
+  @media(max-width:720px){.tab.ingest{margin-left:0}}
+
+  /* ---------- process tab ---------- */
+  .proc-intro{display:none;border:1px solid var(--ink);background:var(--card);padding:14px 20px;margin:14px 0 4px;font-size:13.5px;color:var(--muted)}
+  .proc-intro.show{display:block}
+  .proc-step{border:1px solid var(--ink);background:var(--card);margin-bottom:18px}
+  .proc-step-head{padding:14px 20px 4px;border-bottom:1px dashed var(--line)}
+  .proc-step-head .k{font-family:Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember)}
+  .proc-step-head h2{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:4px 0 2px}
+  .proc-step-head p{color:var(--muted);font-size:13.5px;margin:0 0 12px;max-width:80ch}
+  .proc-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:16px 20px 20px}
+  .proc-tool{border:1px solid var(--line);background:var(--paper-deep);padding:12px 14px;display:flex;flex-direction:column}
+  .proc-tool h3{font-family:Georgia,serif;font-weight:400;font-size:17px;margin:0 0 4px}
+  .proc-tool p{font-size:12.5px;color:var(--muted);margin:0 0 10px;flex:1;line-height:1.5}
+  .proc-tool .t-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .proc-tool .btn{font-size:11px;padding:6px 11px}
+  .proc-tool a.lnk{font-family:Consolas,monospace;font-size:11px;color:var(--ember);text-decoration:none}
+  .proc-tool a.lnk:hover{text-decoration:underline}
+  .proc-funnel{padding:6px 20px 20px}
+  .proc-rung{border:1px solid var(--line);background:var(--paper-deep);margin-top:14px}
+  .proc-rung-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+  .proc-rung-head b{font-family:Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .proc-rung-head .num{color:var(--ember)}
+  .proc-rung pre{margin:0;border-top:1px dashed var(--line);padding:12px 14px;font-family:Consolas,monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;color:var(--ink);background:var(--card)}
+  .proc-rung .fill{background:#F1DFAF;padding:0 3px}
+
+  /* ---------- ingest dialog ---------- */
+  #ingest{max-width:min(760px,94vw)}
+  .ing-head{padding:18px 22px 8px;border-bottom:1px solid var(--ink)}
+  .ing-head .k{font-family:Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember)}
+  .ing-head h3{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:4px 0 2px}
+  .ing-head p{color:var(--muted);font-size:13px;margin:0}
+  .ing-body{padding:16px 22px 20px}
+  .ing-step{margin-bottom:18px}
+  .ing-step>label{display:block;font-family:Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:7px}
+  .ing-step>label .num{color:var(--ember);margin-right:6px}
+  .ing-status{font-family:Consolas,monospace;font-size:12px;color:var(--muted)}
+  .ing-status.ok{color:#2E7D32}
+  .ing-status.warn{color:#8C3B22}
+  .drop{border:1.5px dashed var(--line);background:var(--paper-deep);padding:22px;text-align:center;cursor:pointer;color:var(--muted);font-size:13px}
+  .drop.over{border-color:var(--ember);background:#F6E9DF;color:var(--ink)}
+  .drop img{max-height:180px;max-width:100%;display:block;margin:0 auto 8px;border:1px solid var(--ink)}
+  .ing-body textarea{width:100%;min-height:120px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:Consolas,monospace;font-size:12px;padding:10px;resize:vertical}
+  .ing-preview{border:1px dashed var(--line);background:var(--paper-deep);padding:12px 14px}
+  .ing-preview h4{font-family:Georgia,serif;font-weight:400;font-size:19px;margin:0 0 2px}
+  .ing-preview .fam{font-family:Consolas,monospace;font-size:11px;color:var(--muted)}
+  .ing-preview .chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+  .ing-preview .newcol{font-family:Consolas,monospace;font-size:11px;color:#8C3B22;margin:4px 0 0}
+  .ing-preview label{font-family:Consolas,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:8px 0 5px}
+  .ing-preview select{font-family:Consolas,monospace;font-size:12px;padding:6px 8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .ing-fallback{border:1px dashed var(--line);background:var(--paper-deep);padding:12px 14px;margin-top:10px}
+  .ing-fallback h4{font-family:Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--ember);margin:0 0 8px}
+  .ing-fallback pre{margin:0 0 10px;font-family:Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;color:var(--ink);max-height:200px;overflow:auto}
+  .ing-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:14px;margin-top:4px}
+  .ing-actions .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .ing-actions .btn[disabled]:hover{background:var(--ink);border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -260,6 +320,54 @@
   </div>
 </dialog>
 
+<dialog id="ingest">
+  <div class="ing-head">
+    <div class="k">Step 1 · Curate</div>
+    <h3>Ingest a screenshot</h3>
+    <p>Screenshot in → vocabulary out. Claude reads it, the vault files it — no terminal.</p>
+  </div>
+  <div class="ing-body">
+    <div class="ing-step">
+      <label><span class="num">1</span> Connect your vault folder</label>
+      <button class="btn ghost" id="ingConnect">CONNECT VAULT</button>
+      <span class="ing-status" id="ingConnStatus">not connected</span>
+    </div>
+
+    <div class="ing-step">
+      <label><span class="num">2</span> Drop the screenshot</label>
+      <div class="drop" id="ingDrop">Drag a screenshot here, or click to choose a file</div>
+      <input type="file" id="ingFile" accept="image/*" hidden>
+    </div>
+
+    <div class="ing-step">
+      <label><span class="num">3</span> Extract with Claude</label>
+      <button class="btn" id="ingCopyPrompt">COPY VISION PROMPT</button>
+      <span class="ing-status" id="ingPromptStatus">attach the screenshot + paste this into Claude</span>
+    </div>
+
+    <div class="ing-step">
+      <label><span class="num">4</span> Paste Claude's JSON reply</label>
+      <textarea id="ingJson" placeholder='{ "title": "...", "family": "...", "vocabulary": [...], ... }'></textarea>
+      <div class="ing-actions" style="border-top:none;padding-top:8px;margin-top:0">
+        <button class="btn ghost" id="ingParse">PARSE →</button>
+        <span class="ing-status" id="ingParseStatus"></span>
+      </div>
+    </div>
+
+    <div class="ing-step" id="ingPreviewWrap" style="display:none">
+      <label><span class="num">5</span> Review & file</label>
+      <div class="ing-preview" id="ingPreview"></div>
+      <div class="ing-fallback" id="ingFallback" style="display:none"></div>
+    </div>
+
+    <div class="ing-actions">
+      <button class="btn" id="ingSave" disabled>SAVE TO VAULT</button>
+      <button class="btn ghost" id="ingClose">CLOSE</button>
+      <span class="copymsg" id="ingMsg">saved → entry added to the vault</span>
+    </div>
+  </div>
+</dialog>
+
 <script>
 let DATA=null, STYLES=null, active='all';
 
@@ -284,6 +392,23 @@ const SPECIMENS = {
   "bento-grid": `<div class="cell hero">One product,<br>told in tiles<span class="num">▤</span></div><div class="cell">Sync<span class="num">40ms</span></div><div class="cell">Teams<span class="num">12k</span></div><div class="cell">Uptime<span class="num">99.99</span></div><div class="cell">Regions<span class="num">14</span></div>`
 };
 
+// Step 2 tool cards for the PROCESS tab. Links are real; where no canonical
+// install command exists the card guides instead of inventing one.
+const PROCESS_TOOLS = [
+  { name:'Impeccable', url:'https://github.com/pbakaus/impeccable',
+    desc:'23 design commands (/bolder, /quieter, …) that critique and polish spacing, typography and color — instead of one-shotting a layout.',
+    copy:'https://github.com/pbakaus/impeccable', copyLabel:'COPY REPO URL' },
+  { name:'Taste / anti-slop skill', url:'',
+    desc:'A skill that hunts AI-slop tells (purple gradients, glassy blobs, icon-grid feature rows) and pushes stronger layouts. Bring your own — or use this vault’s House DNA never-list as the guardrail.',
+    copy:'', copyLabel:'' },
+  { name:'Higgsfield (or any image-gen)', url:'https://higgsfield.ai',
+    desc:'Claude can’t paint the background, and the hero image usually IS the aesthetic. An entry’s COPY IMAGE PROMPT feeds a generator like Higgsfield gpt_image_2 @ 2K.',
+    copy:'', copyLabel:'' },
+  { name:'21st.dev', url:'https://21st.dev',
+    desc:'Component prompts for buttons and cards so the UI details aren’t boilerplate.',
+    copy:'https://21st.dev', copyLabel:'COPY URL' }
+];
+
 async function boot(){
   DATA = await (await fetch('data/gallery.json')).json();
   STYLES = await (await fetch('data/styles.json')).json();
@@ -300,9 +425,12 @@ function renderTabs(){
   const t = document.getElementById('tabs');
   const mk=(id,label,n)=>`<button class="tab${active===id?' active':''}" data-id="${id}">${label} <span class="n">${n}</span></button>`;
   t.innerHTML = mk('all','ALL',DATA.entries.length) + DATA.collections.map(c=>
-    mk(c.id, c.name.toUpperCase(), DATA.entries.filter(e=>e.collection===c.id).length)).join('')
-    + mk('styles','◈ REFERENCE STYLES',STYLES.styles.length);
-  t.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{active=b.dataset.id;history.replaceState(null,'','#'+active);renderTabs();renderPanels();renderGrid();});
+    mk(c.id, escapeHtml(c.name.toUpperCase()), DATA.entries.filter(e=>e.collection===c.id).length)).join('')
+    + mk('styles','◈ REFERENCE STYLES',STYLES.styles.length)
+    + mk('process','⚙ PROCESS','2·3')
+    + `<button class="tab ingest" id="ingestBtn">+ INGEST</button>`;
+  t.querySelectorAll('.tab[data-id]').forEach(b=>b.onclick=()=>{active=b.dataset.id;history.replaceState(null,'','#'+active);renderTabs();renderPanels();renderGrid();});
+  const ib=document.getElementById('ingestBtn'); if(ib) ib.onclick=openIngest;
 }
 
 function renderPanels(){
@@ -310,12 +438,12 @@ function renderPanels(){
   p.innerHTML = DATA.collections.map(c=>`
     <div class="cpanel${active===c.id?' show':''}" id="panel-${c.id}">
       <div class="cpanel-head">
-        <h2><span class="accent-dot" style="background:${c.accent}"></span>${c.name}</h2>
-        <span class="mono" style="font-size:11px;color:var(--muted)">RISK: ${c.risk}</span>
+        <h2><span class="accent-dot" style="background:${escapeHtml(c.accent)}"></span>${escapeHtml(c.name)}</h2>
+        <span class="mono" style="font-size:11px;color:var(--muted)">RISK: ${escapeHtml(c.risk)}</span>
       </div>
-      <p class="desc">${c.description}</p>
-      <p class="deploy"><b class="mono" style="font-size:11px;letter-spacing:.14em">DEPLOY FOR</b> — ${c.deployFor}</p>
-      <div class="vocab">${c.vocabulary.map(v=>`<span class="chip">${v}</span>`).join('')}</div>
+      <p class="desc">${escapeHtml(c.description)}</p>
+      <p class="deploy"><b class="mono" style="font-size:11px;letter-spacing:.14em">DEPLOY FOR</b> — ${escapeHtml(c.deployFor)}</p>
+      <div class="vocab">${c.vocabulary.map(v=>`<span class="chip">${escapeHtml(v)}</span>`).join('')}</div>
       <div class="copybar">
         <button class="btn" onclick="copyBrief('${c.id}')">COPY BRIEF BLOCK</button>
         <button class="btn ghost" onclick="copyVocab('${c.id}')">COPY VOCAB ONLY</button>
@@ -327,6 +455,8 @@ function renderPanels(){
 function renderGrid(){
   const g = document.getElementById('grid');
   const intro = document.getElementById('stylesIntro');
+  g.style.display = active==='process' ? 'block' : '';
+  if(active==='process'){ intro.classList.remove('show'); renderProcess(g); return; }
   if(active==='styles'){
     intro.classList.add('show');
     intro.textContent = STYLES.description;
@@ -456,6 +586,317 @@ function openModal(id){
 }
 document.getElementById('mClose').onclick=()=>document.getElementById('modal').close();
 document.getElementById('modal').onclick=(ev)=>{if(ev.target.id==='modal')ev.target.close();};
+
+/* ========================= PROCESS tab (Steps 2 & 3) ========================= */
+function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function btnToast(btn,msg){const o=btn.textContent;btn.textContent=msg;setTimeout(()=>{btn.textContent=o;},1400);}
+
+function funnelRungs(){
+  // Pre-fill the "cast wide" families from the live vault collections.
+  const fams = DATA.collections.slice(0,5).map((c,i)=>`${i+1}. ${c.name}`).join('\n')
+    || '1. [add collections to your vault first]';
+  return [
+    { n:'A', title:'Cast wide', body:
+`I'm building [FILL: what] for [FILL: audience].
+Give me 5 homepage directions, each in a DISTINCT aesthetic family. Use these families from my taste vault as the 5 starting points:
+${fams}
+For each: a one-line rationale + the hero concept. Don't code yet — pitch the 5.` },
+    { n:'B', title:'Narrow', body:
+`I like direction [FILL: # or name]. Give me 3 variations of that aesthetic — same family, different executions (layout, type pairing, accent). Still pitches, no full build.` },
+    { n:'C', title:'Tinker', body:
+`Go with variation [FILL]. Now:
+1. Generate the hero asset from the entry's image recipe (use COPY IMAGE PROMPT in the vault) BEFORE writing code.
+2. Build the page around the real asset — place type where the image leaves negative space.
+3. Then iterate details — font, size, accent — one tweak at a time.` }
+  ];
+}
+
+function renderProcess(g){
+  const toolCards = PROCESS_TOOLS.map(t=>`
+    <div class="proc-tool">
+      <h3>${escapeHtml(t.name)}</h3>
+      <p>${escapeHtml(t.desc)}</p>
+      <div class="t-foot">
+        ${t.copy?`<button class="btn" data-copy="${encodeURIComponent(t.copy)}">${escapeHtml(t.copyLabel)}</button>`:''}
+        ${t.url?`<a class="lnk" href="${t.url}" target="_blank" rel="noopener">${escapeHtml(t.url.replace(/^https?:\/\//,''))} ↗</a>`:''}
+      </div>
+    </div>`).join('');
+  const rungs = funnelRungs();
+  const rungHtml = rungs.map((r,i)=>`
+    <div class="proc-rung">
+      <div class="proc-rung-head"><b><span class="num">${r.n}</span> ${escapeHtml(r.title)}</b>
+        <button class="btn ghost" data-rung="${i}">COPY</button></div>
+      <pre>${escapeHtml(r.body).replace(/\[FILL[^\]]*\]/g,m=>`<span class="fill">${m}</span>`)}</pre>
+    </div>`).join('');
+  g.innerHTML = `
+    <div class="proc-intro show">The vault is Step&nbsp;1. Steps&nbsp;2 &amp; 3 turn its vocabulary into a build — equip Claude, then run the funnel. Never one-shot a design.</div>
+    <div class="proc-step">
+      <div class="proc-step-head"><div class="k">Step 2 · Equip</div><h2>Give Claude taste tools</h2>
+        <p>Out of the box, Claude Code won't critique its own spatial design or generate hero imagery. Add these once, then they're on hand for every build.</p></div>
+      <div class="proc-tools">${toolCards}</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-step-head"><div class="k">Step 3 · Build</div><h2>Run the funnel — wide → narrow → tinker</h2>
+        <p>Paste a <b>COPY BRIEF BLOCK</b> (from a collection) first, then walk these three rungs. They're pre-filled with your collection names; the <span class="fill">[FILL]</span> slots are yours.</p></div>
+      <div class="proc-funnel">${rungHtml}</div>
+    </div>`;
+  g.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));btnToast(b,'COPIED ✓');});
+  g.querySelectorAll('[data-rung]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(rungs[+b.dataset.rung].body);btnToast(b,'COPIED ✓');});
+}
+
+/* ========================= In-app ingest (File System Access API) ========================= */
+const supportsFS = 'showDirectoryPicker' in window;
+const ING = { dirHandle:null, file:null, parsed:null, chosenCollection:null };
+
+// tiny IndexedDB key-value store so the granted folder survives reloads
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('taste-vault',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function idbSet(k,v){const db=await idbOpen();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
+async function idbGet(k){const db=await idbOpen();return new Promise((res,rej)=>{const t=db.transaction('kv','readonly');const rq=t.objectStore('kv').get(k);rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);});}
+
+async function verifyPerm(handle){
+  const opts={mode:'readwrite'};
+  if(await handle.queryPermission(opts)==='granted') return true;
+  if(await handle.requestPermission(opts)==='granted') return true;
+  return false;
+}
+function setConnStatus(){
+  const el=document.getElementById('ingConnStatus');
+  const btn=document.getElementById('ingConnect');
+  if(!supportsFS){el.textContent='this browser can’t write files — you’ll get a copy-paste fallback at save';el.className='ing-status warn';btn.style.display='none';return;}
+  if(ING.dirHandle){el.textContent='connected: '+ING.dirHandle.name;el.className='ing-status ok';btn.textContent='RECONNECT';}
+  else {el.textContent='not connected';el.className='ing-status';}
+}
+async function isVaultFolder(h){
+  try{ await (await h.getDirectoryHandle('data')).getFileHandle('gallery.json'); return true; }
+  catch(e){ return false; }
+}
+async function connectVault(){
+  try{
+    const h=await window.showDirectoryPicker({mode:'readwrite'});
+    if(!await verifyPerm(h)) return;
+    if(!await isVaultFolder(h)){
+      const el=document.getElementById('ingConnStatus');
+      el.textContent='that folder has no data/gallery.json — pick the taste-vault root';
+      el.className='ing-status warn';
+      return;
+    }
+    ING.dirHandle=h; await idbSet('vaultDir',h);
+    setConnStatus(); refreshSaveState();
+  }catch(e){ /* user cancelled the picker */ }
+}
+
+function fileExt(f){const m=/\.([a-z0-9]+)$/i.exec(f.name);if(m)return m[1].toLowerCase();const t=(f.type.split('/')[1]||'png').toLowerCase();return t==='jpeg'?'jpg':t;}
+function setFile(f){
+  if(!f) return;
+  const drop0=document.getElementById('ingDrop');
+  if(!f.type.startsWith('image/')){ drop0.innerHTML='<span style="color:#8C3B22">not an image — drop a screenshot (png/jpg/webp)</span>'; return; }
+  ING.file=f;
+  const drop=document.getElementById('ingDrop');
+  const url=URL.createObjectURL(f);
+  drop.innerHTML=`<img src="${url}" alt=""><div class="mono" style="font-size:12px">${escapeHtml(f.name)}</div>`;
+  refreshSaveState();
+}
+
+function visionPrompt(){
+  const cols = DATA.collections.map(c=>c.id).join(' | ');
+  return `Analyze the attached website screenshot. You are an expert UI designer cataloging a personal taste gallery. Return ONLY a JSON object (no markdown fences, no commentary) with this shape:
+{
+  "title": "short site/brand name visible or descriptive name",
+  "family": "aesthetic family, e.g. 'warm editorial x print DNA'",
+  "vocabulary": ["5-8 objective design-vocabulary terms an expert would use: texture treatments, type moves, color logic, layout devices, marginalia"],
+  "note": "one sentence: the single most stealable idea in this design",
+  "imageRecipe": "an image-generation prompt that would recreate this design's hero/background image STYLE with the subject swapped out: describe treatment, texture, palette, lighting, composition and negative space precisely, and write the subject as a bracketed slot like [SUBJECT: original subject here]. If the design has no meaningful hero image, use null.",
+  "heroUsage": "one sentence describing exactly how the hero image sits in THIS layout - full-bleed vs isolated-on-white vs split-panel vs dimmed-behind-UI, which zones stay empty for text, where nav/CTAs overlap. Null if no hero image.",
+  "collection": "<one of: ${cols} | or 'NEW'>",
+  "newCollection": { "id": "kebab-id", "name": "Name", "description": "...", "deployFor": "...", "vocabulary": ["..."], "risk": "one bold move suggestion", "accent": "#hex", "imageStyle": "generalized [SUBJECT] image-style template for this collection" }
+}
+Rules: vocabulary must be objective and promptable (usable in a design brief), not opinions. The imageRecipe must be usable directly in an image generator (Higgsfield gpt_image_2) - style locked, subject swappable. Write it as a full-bleed hero-background composition (camera inside the scene, edges bleeding off-frame, explicit negative space for a headline) - never an isolated 3D asset, sticker, or turntable product render. If color IS the style, use a "STRICT palette:" clause listing allowed colors and explicit exclusions. Only use "NEW" + newCollection if the screenshot genuinely fits none of the existing collections. Return raw JSON only.`;
+}
+
+function parseJson(){
+  const raw=document.getElementById('ingJson').value;
+  const st=document.getElementById('ingParseStatus');
+  const m=raw.match(/\{[\s\S]*\}/);
+  if(!m){st.textContent='no JSON object found in the pasted text';st.className='ing-status warn';return;}
+  let obj;
+  try{obj=JSON.parse(m[0]);}catch(e){st.textContent='invalid JSON: '+e.message;st.className='ing-status warn';return;}
+  const miss=[];
+  if(!obj.title) miss.push('title');
+  if(!obj.family) miss.push('family');
+  if(!Array.isArray(obj.vocabulary)||!obj.vocabulary.length) miss.push('vocabulary');
+  if(!obj.note) miss.push('note');
+  if(miss.length){st.textContent='missing/invalid: '+miss.join(', ');st.className='ing-status warn';return;}
+  ING.parsed=obj; st.textContent='parsed ✓'; st.className='ing-status ok';
+  renderPreview();
+}
+
+function renderPreview(){
+  const o=ING.parsed;
+  const wrap=document.getElementById('ingPreviewWrap');
+  const el=document.getElementById('ingPreview');
+  const opts=DATA.collections.map(c=>({id:c.id,name:c.name}));
+  let proposedNew=null;
+  if(o.collection==='NEW' && o.newCollection){proposedNew=o.newCollection;opts.unshift({id:'__NEW__',name:'✦ New: '+o.newCollection.name});}
+  const def = proposedNew ? '__NEW__' : (DATA.collections.some(c=>c.id===o.collection)?o.collection:(DATA.collections[0]?.id||''));
+  ING.chosenCollection=def;
+  el.innerHTML=`
+    <h4>${escapeHtml(o.title)}</h4>
+    <div class="fam">${escapeHtml(o.family||'')}</div>
+    <div class="chips">${(o.vocabulary||[]).map(v=>`<span class="chip">${escapeHtml(v)}</span>`).join('')}</div>
+    ${proposedNew?`<div class="newcol">✦ Claude proposes a NEW collection: <b>${escapeHtml(proposedNew.name)}</b> — ${escapeHtml(proposedNew.description||'')}</div>`:''}
+    <label>File under collection</label>
+    <select id="ingColSel">${opts.map(op=>`<option value="${op.id}"${op.id===def?' selected':''}>${escapeHtml(op.name)}</option>`).join('')}</select>`;
+  wrap.style.display='';
+  const sel=document.getElementById('ingColSel');
+  if(sel) sel.onchange=e=>{ING.chosenCollection=e.target.value;};
+  refreshSaveState();
+}
+
+function refreshSaveState(){
+  const btn=document.getElementById('ingSave');
+  const ready = !!(ING.file && ING.parsed && (ING.dirHandle || !supportsFS));
+  btn.disabled=!ready;
+  btn.textContent = supportsFS ? 'SAVE TO VAULT' : 'GENERATE ENTRY JSON';
+}
+
+function slugify(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'entry';}
+
+// Mirrors ingest.js merge logic so CLI and in-app ingestion produce the same shape.
+function mergeEntry(gallery, result, ext, today, chosen){
+  let id=slugify(result.title), n=2;
+  while(gallery.entries.some(e=>e.id===id)) id=`${slugify(result.title)}-${n++}`;
+  const file=`${id}.${ext}`;
+  let collectionId=chosen, newColName=null;
+  if(collectionId==='__NEW__' && result.newCollection){
+    const nc=result.newCollection;
+    nc.id=slugify(nc.id||nc.name);   // model-sourced id → safe kebab, like entry ids
+    if(!gallery.collections.some(c=>c.id===nc.id)){gallery.collections.push(nc);newColName=nc.name;}
+    collectionId=nc.id;
+  }
+  if(!gallery.collections.some(c=>c.id===collectionId)){
+    if(gallery.collections.length===0){
+      gallery.collections.push({id:'unsorted',name:'Unsorted',description:'Entries awaiting a real collection.',deployFor:'',vocabulary:[],risk:'',accent:'#C15F3C',imageStyle:''});
+      collectionId='unsorted';
+    } else { collectionId=gallery.collections[0].id; }
+  }
+  const entry={id,file,title:result.title,collection:collectionId,family:result.family,vocabulary:result.vocabulary,note:result.note,added:today,
+    ...(result.imageRecipe?{imageRecipe:result.imageRecipe}:{}),
+    ...(result.heroUsage?{heroUsage:result.heroUsage}:{})};
+  gallery.entries.push(entry);
+  return {entry,newColName};
+}
+
+async function writeInto(dirHandle, rel, data){
+  const parts=rel.split('/');
+  let dir=dirHandle;
+  for(let i=0;i<parts.length-1;i++) dir=await dir.getDirectoryHandle(parts[i],{create:true});
+  const fh=await dir.getFileHandle(parts[parts.length-1],{create:true});
+  const w=await fh.createWritable();
+  await w.write(data);
+  await w.close();
+}
+
+async function saveEntry(){
+  if(!ING.file || !ING.parsed) return;
+  const ext=fileExt(ING.file);
+  const today=new Date().toISOString().slice(0,10);
+  const clone=JSON.parse(JSON.stringify({meta:DATA.meta,dna:DATA.dna,collections:DATA.collections,entries:DATA.entries}));
+  const {entry,newColName}=mergeEntry(clone, ING.parsed, ext, today, ING.chosenCollection);
+
+  if(supportsFS && ING.dirHandle){
+    try{
+      await writeInto(ING.dirHandle, 'images/'+entry.file, ING.file);
+      await writeInto(ING.dirHandle, 'data/gallery.json', JSON.stringify(clone,null,2));
+    }catch(e){
+      console.error(e);
+      showFallback(clone, entry, newColName, 'Write failed ('+e.message+') — save manually:');
+      return;
+    }
+    DATA.collections=clone.collections; DATA.entries=clone.entries;
+    afterSave(entry);
+  } else {
+    showFallback(clone, entry, newColName, 'This browser can’t write files — save manually:');
+  }
+}
+
+function showFallback(gallery, entry, newColName, headline){
+  const fb=document.getElementById('ingFallback');
+  fb.style.display='';
+  const newCol = newColName ? gallery.collections.find(c=>c.name===newColName) : null;
+  const colBlock = newCol ? `\n\nAlso add this to data/gallery.json → collections[]:\n${JSON.stringify(newCol,null,2)}` : '';
+  const payload = JSON.stringify(entry,null,2) + colBlock;
+  fb.innerHTML=`<h4>${escapeHtml(headline)}</h4>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 8px">Copy the screenshot into <b>images/${escapeHtml(entry.file)}</b>, then paste the entry below into <b>data/gallery.json</b> → entries[]${newCol?' (and the collection into collections[])':''}.</p>
+    <pre>${escapeHtml(payload)}</pre>
+    <button class="btn" id="fbCopy">COPY JSON</button>`;
+  const c=document.getElementById('fbCopy'); if(c) c.onclick=()=>{navigator.clipboard.writeText(payload);btnToast(c,'COPIED ✓');};
+}
+
+function afterSave(entry){
+  active=entry.collection;
+  flash('ingMsg');
+  renderTabs(); renderPanels(); renderGrid();
+  document.getElementById('coordCount').textContent=`${DATA.entries.length} ENTRIES · ${DATA.collections.length} COLLECTIONS`;
+  document.getElementById('footStamp').textContent=`LAST INGEST ${DATA.entries.map(e=>e.added).sort().at(-1)||'—'} · ${DATA.entries.length} SPECIMENS`;
+  setTimeout(()=>{document.getElementById('ingest').close(); resetIngest();},900);
+}
+
+function resetIngest(){
+  ING.file=null; ING.parsed=null; ING.chosenCollection=null;
+  document.getElementById('ingJson').value='';
+  document.getElementById('ingParseStatus').textContent='';
+  document.getElementById('ingPromptStatus').textContent='attach the screenshot + paste this into Claude';
+  document.getElementById('ingPromptStatus').className='ing-status';
+  document.getElementById('ingPreviewWrap').style.display='none';
+  document.getElementById('ingFallback').style.display='none';
+  document.getElementById('ingDrop').innerHTML='Drag a screenshot here, or click to choose a file';
+  refreshSaveState();
+}
+
+async function openIngest(){
+  if(supportsFS && !ING.dirHandle){
+    try{
+      const h=await idbGet('vaultDir');
+      // openIngest runs inside the button click gesture, so verifyPerm may re-request:
+      // reactivates a persisted handle with one click instead of a full re-pick.
+      if(h && await verifyPerm(h) && await isVaultFolder(h)) ING.dirHandle=h;
+    }catch(e){ /* no stored handle */ }
+  }
+  setConnStatus(); refreshSaveState();
+  document.getElementById('ingest').showModal();
+}
+
+// Console self-check for the merge logic (ponytail: one runnable check).
+function runSelfTest(){
+  const g={meta:{},dna:{constants:[],never:[]},collections:[{id:'a',name:'A'}],entries:[{id:'foo',collection:'a'}]};
+  const base={family:'f',vocabulary:['x'],note:'n'};
+  const r1=mergeEntry(g,{...base,title:'Foo'},'png','2026-01-01','a');
+  console.assert(r1.entry.id==='foo-2','dedupe id should be foo-2, got '+r1.entry.id);
+  const r2=mergeEntry(g,{...base,title:'Bar',newCollection:{id:'nc',name:'NC'}},'png','2026-01-01','__NEW__');
+  console.assert(r2.newColName==='NC' && g.collections.some(c=>c.id==='nc'),'NEW collection should be added');
+  console.assert(r2.entry.collection==='nc','entry should file under new collection');
+  const r3=mergeEntry(g,{...base,title:'Baz',newCollection:{id:'nc2',name:'NC2'}},'png','2026-01-01','a');
+  console.assert(r3.entry.collection==='a' && !g.collections.some(c=>c.id==='nc2'),'reassign should skip the proposed new collection');
+  console.log('runSelfTest: all assertions passed');
+  return true;
+}
+window.runSelfTest=runSelfTest;
+
+// wire the ingest dialog (static elements — wired once)
+document.getElementById('ingConnect').onclick=connectVault;
+document.getElementById('ingDrop').onclick=()=>document.getElementById('ingFile').click();
+document.getElementById('ingFile').onchange=e=>setFile(e.target.files[0]);
+(function(){
+  const drop=document.getElementById('ingDrop');
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over');});
+  drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');setFile(e.dataTransfer.files[0]);});
+})();
+document.getElementById('ingCopyPrompt').onclick=()=>{navigator.clipboard.writeText(visionPrompt());const s=document.getElementById('ingPromptStatus');s.textContent='copied ✓ — attach the screenshot in Claude, then paste the reply below';s.className='ing-status ok';};
+document.getElementById('ingParse').onclick=parseJson;
+document.getElementById('ingSave').onclick=saveEntry;
+document.getElementById('ingClose').onclick=()=>document.getElementById('ingest').close();
+document.getElementById('ingest').addEventListener('click',ev=>{if(ev.target.id==='ingest')ev.target.close();});
 
 boot();
 </script>
