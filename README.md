@@ -44,6 +44,8 @@ Never one-shot a design. Iterate in a funnel:
 
 Every build prompt has four parts: **Aesthetic + Reference image + Intent + Guardrails.** The Taste Vault hands you three of the four — that's what the **COPY BRIEF BLOCK** button assembles.
 
+> The app surfaces Steps 2 & 3 in the **⚙ PROCESS** tab: the Step-2 tool list, plus the Step-3 *cast wide → narrow → tinker* funnel as copy-ready prompt blocks pre-filled with your own collection names.
+
 ---
 
 ## Quick start
@@ -76,6 +78,21 @@ The entry modal has two more buttons:
 - **COPY IMAGE PROMPT** — the entry's image recipe; replace `[SUBJECT: ...]` with your product's subject, generate at 2K (I use Higgsfield `gpt_image_2`), and hand the asset to Claude Code alongside the brief
 
 ## Ingesting your own inspiration
+
+Two ways in — both merge into `data/gallery.json` identically.
+
+### In the app — `+ INGEST` (no terminal)
+
+Chromium browsers (Chrome/Edge) can write the vault directly via the File System Access API:
+
+1. **+ INGEST → CONNECT VAULT**, pick this repo's folder once (remembered across reloads)
+2. Drop the screenshot, click **COPY VISION PROMPT**
+3. Attach the screenshot + paste that prompt into Claude Code or claude.ai; copy the JSON reply
+4. Paste it back, **PARSE**, pick/confirm the collection, **SAVE TO VAULT**
+
+The app copies the image into `images/` and rewrites `data/gallery.json`, then the gallery updates live. On non-Chromium browsers the dialog instead hands you paste-ready entry JSON + the `node ingest.js` command.
+
+### From the terminal — `ingest.js`
 
 ```bash
 node ingest.js "C:\path\to\screenshot.png" [more paths...]
