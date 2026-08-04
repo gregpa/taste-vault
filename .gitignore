@@ -5,4 +5,5 @@ Taste examples/
 .watch.log.1
 data/gallery.json.tmp
 data/.ingest-failed.json
+data/.deleted-sources.json
 data/.ingest.lock/

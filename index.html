@@ -249,6 +249,8 @@
   .ing-step{margin-bottom:18px}
   .ing-step>label{display:block;font-family:Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:7px}
   .ing-step>label .num{color:var(--ember);margin-right:6px}
+  .btn.danger{background:transparent;color:#8C3B22;border-color:#8C3B22;margin-left:auto}
+  .btn.danger:hover{background:#8C3B22;color:var(--paper);border-color:#8C3B22}
   .ing-hint{font-size:12px;color:var(--muted);margin:0 0 9px;line-height:1.5}
   .ing-hint .mono{color:var(--ink)}
   .ing-status{font-family:Consolas,monospace;font-size:12px;color:var(--muted)}
@@ -317,6 +319,7 @@
       <button class="btn" id="mCopyBrief">COPY BRIEF</button>
       <button class="btn" id="mCopyRecipe">COPY IMAGE PROMPT</button>
       <button class="btn ghost" id="mClose">CLOSE</button>
+      <button class="btn danger" id="mDelete">DELETE</button>
       <span class="copymsg" id="mMsg">copied → fill the [FILL] slots</span>
     </div>
   </div>
@@ -585,6 +588,7 @@ function openModal(id){
     document.getElementById('mCopyRecipe').onclick=()=>{navigator.clipboard.writeText(heroWrap(e));flash('mMsg');};
   } else { wrap.style.display='none'; document.getElementById('mCopyRecipe').style.display='none'; }
   document.getElementById('mCopyBrief').onclick=()=>{navigator.clipboard.writeText(entryBriefFor(e.id));flash('mMsg');};
+  document.getElementById('mDelete').onclick=()=>deleteEntry(e.id);
   document.getElementById('modal').showModal();
 }
 document.getElementById('mClose').onclick=()=>document.getElementById('modal').close();
@@ -662,11 +666,17 @@ async function verifyPerm(handle){
   if(await handle.requestPermission(opts)==='granted') return true;
   return false;
 }
+// The File System Access API never exposes a handle's absolute path, so derive the
+// vault root from meta.imagesPath (which the user sets to the real local path).
+function vaultRootPath(){
+  const ip = (DATA && DATA.meta && DATA.meta.imagesPath) || '';
+  return ip.replace(/[\\/]+$/,'').replace(/[\\/]images$/i,'');
+}
 function setConnStatus(){
   const el=document.getElementById('ingConnStatus');
   const btn=document.getElementById('ingConnect');
   if(!supportsFS){el.textContent='this browser can’t write files — you’ll get a copy-paste fallback at save';el.className='ing-status warn';btn.style.display='none';return;}
-  if(ING.dirHandle){el.textContent='connected: '+ING.dirHandle.name;el.className='ing-status ok';btn.textContent='RECONNECT';}
+  if(ING.dirHandle){el.textContent='connected: '+(vaultRootPath()||ING.dirHandle.name);el.className='ing-status ok';btn.textContent='RECONNECT';}
   else {el.textContent='not connected';el.className='ing-status';}
 }
 async function isVaultFolder(h){
@@ -867,6 +877,52 @@ async function openIngest(){
   }
   setConnStatus(); refreshSaveState();
   document.getElementById('ingest').showModal();
+}
+
+// Get a writable vault handle, reusing the stored one (one-click re-grant) or prompting a pick.
+// Must be called from a user gesture (verifyPerm/showDirectoryPicker require one).
+async function ensureVault(){
+  if(ING.dirHandle) return ING.dirHandle;
+  if(!supportsFS) return null;
+  try{
+    const h=await idbGet('vaultDir');
+    if(h && await verifyPerm(h) && await isVaultFolder(h)){ ING.dirHandle=h; setConnStatus(); return h; }
+  }catch(e){ /* no stored handle */ }
+  try{ await connectVault(); }catch(e){ /* cancelled */ }
+  return ING.dirHandle||null;
+}
+
+// Delete a taste item from the vault: remove the entry + its image, and tombstone the
+// source so the watcher won't re-ingest it. The original screenshot is preserved.
+async function deleteEntry(id){
+  const e = DATA.entries.find(x=>x.id===id);
+  if(!e) return;
+  if(!supportsFS){ alert('Deleting from the interface needs Chrome or Edge (File System Access). You can remove this entry from data/gallery.json by hand.'); return; }
+  if(!confirm(`Delete “${e.title}” from the vault?\n\nRemoves the entry and its image. Your original screenshot in the ingest folder is kept, but won't be re-ingested.`)) return;
+  const dir = await ensureVault();
+  if(!dir){ alert('Connect your vault first: click “+ INGEST → CONNECT VAULT”, then delete again.'); return; }
+  try{
+    // 1) drop the entry and persist gallery.json
+    DATA.entries = DATA.entries.filter(x=>x.id!==id);
+    await writeInto(dir, 'data/gallery.json', JSON.stringify(DATA,null,2));
+    // 2) remove the copied image (best-effort — an orphan is harmless)
+    try{ const img=await dir.getDirectoryHandle('images'); await img.removeEntry(e.file); }catch(_){}
+    // 3) tombstone the source so the folder watcher won't curate it again
+    if(e.source){
+      let del=[];
+      try{ const dh=await dir.getDirectoryHandle('data'); const fh=await dh.getFileHandle('.deleted-sources.json'); del=JSON.parse(await (await fh.getFile()).text()); }catch(_){}
+      if(!Array.isArray(del)) del=[];
+      if(!del.includes(e.source)){ del.push(e.source); await writeInto(dir, 'data/.deleted-sources.json', JSON.stringify(del,null,2)); }
+    }
+    document.getElementById('modal').close();
+    // if the active collection tab is now empty, fall back to ALL
+    if(active!=='all' && active!=='styles' && active!=='process' && !DATA.entries.some(x=>x.collection===active)) active='all';
+    renderTabs(); renderPanels(); renderGrid();
+    document.getElementById('coordCount').textContent=`${DATA.entries.length} ENTRIES · ${DATA.collections.length} COLLECTIONS`;
+    document.getElementById('footStamp').textContent=`LAST INGEST ${DATA.entries.map(x=>x.added).filter(Boolean).sort().at(-1)||'—'} · ${DATA.entries.length} SPECIMENS`;
+  }catch(err){
+    alert('Delete failed: '+err.message+'\nThe vault may be out of sync — reload the page.');
+  }
 }
 
 // Console self-check for the merge logic (ponytail: one runnable check).
