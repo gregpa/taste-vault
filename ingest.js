@@ -29,6 +29,7 @@ const path = require("path");
 const ROOT = __dirname;
 const DATA_PATH = path.join(ROOT, "data", "gallery.json");
 const FAILED_PATH = path.join(ROOT, "data", ".ingest-failed.json");
+const DELETED_PATH = path.join(ROOT, "data", ".deleted-sources.json"); // sources deleted in the UI — never re-ingest
 const LOCK = path.join(ROOT, "data", ".ingest.lock");
 const IMAGES_DIR = path.join(ROOT, "images");
 const IMAGE_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif"]);
@@ -148,9 +149,10 @@ function resolveCollection(gallery, result) {
 const planGallery = loadJSON(DATA_PATH, null);
 if (!planGallery) { console.error(`✗ Cannot read ${DATA_PATH}`); process.exit(1); }
 let failed = loadJSON(FAILED_PATH, {});
+const deletedSet = new Set(loadJSON(DELETED_PATH, []));
 const done = new Set(planGallery.entries.map((e) => e.source).filter(Boolean));
 const isGivenUp = (base) => (failed[base] || 0) >= MAX_ATTEMPTS;
-const todo = files.filter((src) => { const b = path.basename(src); return !done.has(b) && !isGivenUp(b); });
+const todo = files.filter((src) => { const b = path.basename(src); return !done.has(b) && !isGivenUp(b) && !deletedSet.has(b); });
 const skipped = files.length - todo.length;
 
 if (DRY) {
@@ -169,13 +171,14 @@ try {
   const gallery = loadJSON(DATA_PATH, null); // authoritative read under the lock
   if (!gallery) throw new Error(`Cannot read ${DATA_PATH}`);
   failed = loadJSON(FAILED_PATH, {});
+  const deleted = new Set(loadJSON(DELETED_PATH, [])); // re-read: UI may have deleted since planning
   const ingested = new Set(gallery.entries.map((e) => e.source).filter(Boolean));
   const collectionsSummary = gallery.collections.map((c) => c.id).join(" | ");
   const today = new Date().toISOString().slice(0, 10);
 
   for (const src of todo) {
     const base = path.basename(src);
-    if (ingested.has(base) || isGivenUp(base)) continue; // re-check under lock
+    if (ingested.has(base) || isGivenUp(base) || deleted.has(base)) continue; // re-check under lock
     console.log(`→ Extracting: ${base}`);
     try {
       const result = extract(src, collectionsSummary);
